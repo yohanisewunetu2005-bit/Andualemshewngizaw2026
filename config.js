@@ -9,7 +9,7 @@ window.TPU_CONFIG = (function () {
     shortTitle: "Ethiopian Military Hospital TPU",
     subtitle: "Staff Doctors Performance Monitoring, Competency Assessment & CPD System",
     developer: "Dr. Andualem Shewangizaw (MD) © 2026",
-    defaultLogo: "./icons/emblem.svg",
+    defaultLogo: "./emblem.svg",
     version: "2.1.0",
     dbName: "EthiopianMilitaryHospitalTPU_DB_v2",
     dbVersion: 1

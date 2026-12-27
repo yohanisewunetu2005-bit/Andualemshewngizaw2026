@@ -1,23 +1,23 @@
 /* Ethiopian Military Hospital TPU Service Worker – Developed by Dr. Andualem Shewangizaw (MD) © 2026 */
-const CACHE_NAME = 'eth-mil-tpu-v2.1.0';
+const CACHE_NAME = 'eth-mil-tpu-v2.1.1-flat';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css',
-  './js/config.js',
-  './js/db.js',
-  './js/scoring.js',
-  './js/sync.js',
-  './js/charts.js',
-  './js/reports.js',
-  './js/app.js',
-  './icons/emblem.svg',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './styles.css',
+  './config.js',
+  './db.js',
+  './scoring.js',
+  './sync.js',
+  './charts.js',
+  './reports.js',
+  './app.js',
+  './emblem.svg',
+  './icon-192.svg',
+  './icon-512.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -107,7 +107,7 @@
   }
 
   function getHospitalLogo() {
-    return (state.settings && state.settings.customLogoDataUrl) || TPU_CONFIG.APP_META.defaultLogo || "./icons/emblem.svg";
+    return (state.settings && state.settings.customLogoDataUrl) || TPU_CONFIG.APP_META.defaultLogo || "./emblem.svg";
   }
 
   function getHospitalName() {

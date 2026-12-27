@@ -268,7 +268,7 @@ window.TPU_REPORTS = (function () {
         <div style="height:4px;background:linear-gradient(90deg,#078930 0%,#078930 33.3%,#fcdd09 33.3%,#fcdd09 66.6%,#da121a 66.6%,#da121a 100%);margin-bottom:10px;"></div>
         <div class="hdr">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="${esc(report.logoUrl || './icons/emblem.svg')}" alt="Ethiopian Military Hospital Emblem" style="width:54px;height:54px;object-fit:contain;border-radius:8px;"/>
+            <img src="${esc(report.logoUrl || './emblem.svg')}" alt="Ethiopian Military Hospital Emblem" style="width:54px;height:54px;object-fit:contain;border-radius:8px;"/>
             <div>
               <h1>${esc(report.hospitalName || TPU_CONFIG.APP_META.hospitalName)}</h1>
               <h2>${esc(report.title)}</h2>
