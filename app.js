@@ -673,7 +673,7 @@
                   <td>
                     <div class="flex-row" style="gap:4px;">
                       <button class="btn btn-xs btn-secondary" onclick="TPU_APP.selectDoctor('${s.id}');TPU_APP.nav('dashboard')">Profile</button>
-                      ${can("edit_staff") ? `<button class="btn btn-xs btn-primary" onclick="TPU_APP.openStaffModal('${s.id}')">Edit</button>` : ""}
+                      ${can("edit_staff") ? `<button class="btn btn-xs btn-primary" onclick="TPU_APP.openStaffModal('${s.id}')">Edit</button><button class="btn btn-xs btn-danger" onclick="TPU_APP.deleteStaff('${s.id}')">Delete</button>` : ""}
                     </div>
                   </td>
                 </tr>`).join("")}
@@ -2192,6 +2192,7 @@
                         <div class="flex-row" style="gap:4px;">
                           <button class="btn btn-xs btn-secondary" onclick="TPU_APP.openUserModal('${u.id}')">Edit</button>
                           <button class="btn btn-xs btn-primary" onclick="TPU_APP.copyUserInvite('${u.id}')" title="Copy login credentials & app link to send to supervisor">Copy Invite</button>
+                          ${u.id !== state.user.id ? `<button class="btn btn-xs btn-danger" onclick="TPU_APP.deleteUser('${u.id}')" title="Delete this account">Delete</button>` : ""}
                         </div>` : "-"}
                     </td>
                   </tr>`).join("")}
@@ -2495,7 +2496,8 @@
               <label class="btn btn-warning btn-sm" style="margin:0;">
                 Restore Full Backup
                 <input type="file" accept=".json" style="display:none;" onchange="TPU_APP.restoreFullBackup(event)"/>
-              </label>` : ""}
+              </label>
+              <button class="btn btn-danger btn-sm" onclick="TPU_APP.clearDemoData()">🗑️ Clear Fictional Demo Data</button>` : ""}
             </div>
           </div>
         </div>
@@ -2617,6 +2619,55 @@
     closeModal,
     openStaffModal,
     saveStaff,
+    deleteStaff: async (id) => {
+      const doc = (state.data.staff || []).find((s) => s.id === id);
+      if (!doc) return;
+      if (!confirm(`Delete doctor profile "${doc.fullName}" (${doc.staffId})? They will be removed from all lists and dropdowns.`)) return;
+      await TPU_DB.softDelete("staff", id, state.user.fullName);
+      await TPU_DB.logAudit(state.user.fullName, state.user.role, "STAFF_DELETED", `Removed doctor ${doc.fullName} (${doc.staffId})`);
+      if (state.selectedDoctorId === id) state.selectedDoctorId = null;
+      await reloadData();
+      triggerBackgroundSync();
+      render();
+      toast(`Deleted ${doc.fullName}.`, "info");
+    },
+    deleteUser: async (id) => {
+      if (id === state.user.id) {
+        toast("You cannot delete your own currently logged-in account.", "warn");
+        return;
+      }
+      const u = (state.data.users || []).find((x) => x.id === id);
+      if (!u) return;
+      if (!confirm(`Delete user/supervisor account "${u.fullName}" (${u.username})?`)) return;
+      await TPU_DB.softDelete("users", id, state.user.fullName);
+      await TPU_DB.logAudit(state.user.fullName, state.user.role, "USER_DELETED", `Removed account ${u.username} (${u.fullName})`);
+      await reloadData();
+      triggerBackgroundSync();
+      render();
+      toast(`Deleted account ${u.fullName}.`, "info");
+    },
+    clearDemoData: async () => {
+      if (!confirm("Remove all pre-seeded fictional doctors (Dawit, Selamawit, Bereket, Tigist), demo accounts, and sample logs?\n\nYour Super Admin account and any real supervisors/doctors you created will be KEPT.")) return;
+      const seed = TPU_CONFIG.getSeedData();
+      const storesToClear = ["staff", "users", "attendance", "activities", "casualties", "privateWing", "assessments", "ipips", "governance", "cpd", "qiResearch"];
+      let count = 0;
+      for (const st of storesToClear) {
+        for (const item of (seed[st] || [])) {
+          if (st === "users" && (item.id === state.user.id || item.id === "usr_admin")) continue;
+          const existing = await TPU_DB.getById(st, item.id);
+          if (existing && !existing.deleted) {
+            await TPU_DB.softDelete(st, item.id, state.user.fullName);
+            count++;
+          }
+        }
+      }
+      await TPU_DB.logAudit(state.user.fullName, state.user.role, "DEMO_DATA_CLEARED", `Cleared ${count} pre-seeded fictional sample records.`);
+      state.selectedDoctorId = null;
+      await reloadData();
+      triggerBackgroundSync();
+      render();
+      toast(`Cleared ${count} fictional demo records! Your real accounts are safe.`, "success");
+    },
     exportStaffCSV: () => {
       const report = {
         title: "Staff Doctors Directory",
