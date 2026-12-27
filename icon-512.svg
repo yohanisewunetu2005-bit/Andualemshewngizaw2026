@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="navyBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08162c"/>
+      <stop offset="55%" stop-color="#0f2544"/>
+      <stop offset="100%" stop-color="#1b3e73"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7df8b"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9e7a15"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M256 64 L410 120 V252 C410 356 344 426 256 456 C168 426 102 356 102 252 V120 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded App Tile Background -->
+  <rect width="512" height="512" rx="100" fill="url(#navyBg)"/>
+
+  <!-- Subtle Outer Gold Ring -->
+  <rect x="14" y="14" width="484" height="484" rx="88" fill="none" stroke="url(#goldGrad)" stroke-width="5" opacity="0.65"/>
+
+  <!-- Ceremonial Gold Laurel Wreath Arcs -->
+  <path d="M92 332 C66 266 68 186 102 122" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.85"/>
+  <path d="M420 332 C446 266 444 186 410 122" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.85"/>
+
+  <!-- Main Shield Body -->
+  <path d="M256 64 L410 120 V252 C410 356 344 426 256 456 C168 426 102 356 102 252 V120 Z" fill="#10294d" stroke="url(#goldGrad)" stroke-width="14"/>
+
+  <!-- Ethiopian Tricolor Crest Ribbon inside Top of Shield -->
+  <g clip-path="url(#shieldClip)">
+    <rect x="96" y="62" width="320" height="36" fill="#078930"/>
+    <rect x="96" y="98" width="320" height="32" fill="#fcdd09"/>
+    <rect x="96" y="130" width="320" height="32" fill="#da121a"/>
+    <rect x="96" y="162" width="320" height="6" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- Centered Blue Star Medallion over Ethiopian Ribbon -->
+  <circle cx="256" cy="114" r="30" fill="#0f47af" stroke="url(#goldGrad)" stroke-width="4"/>
+  <polygon points="256,90 262.5,106.5 280,106.5 266,117 271.5,134 256,123.5 240.5,134 246,117 232,106.5 249.5,106.5" fill="#fcdd09"/>
+
+  <!-- Medical Corps White Cross with Gold Trim -->
+  <rect x="226" y="196" width="60" height="170" rx="10" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="4"/>
+  <rect x="171" y="251" width="170" height="60" rx="10" fill="#ffffff" stroke="url(#goldGrad)" stroke-width="4"/>
+  <!-- Clean Inner White Cross Fill (removes overlap seam) -->
+  <rect x="229" y="199" width="54" height="164" rx="8" fill="#ffffff"/>
+  <rect x="174" y="254" width="164" height="54" rx="8" fill="#ffffff"/>
+
+  <!-- Central Trauma Staff / Caduceus Accent -->
+  <circle cx="256" cy="281" r="24" fill="#0f2544" stroke="url(#goldGrad)" stroke-width="4"/>
+  <line x1="256" y1="264" x2="256" y2="299" stroke="#f7df8b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M245 272 C250 267 262 267 267 272 C262 278 250 278 245 284 C250 290 262 290 267 285" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Bottom Ceremonial Ribbon -->
+  <path d="M132 396 Q256 432 380 396 L368 424 Q256 456 144 424 Z" fill="url(#goldGrad)" stroke="#08162c" stroke-width="2"/>
+  <text x="256" y="421" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="19" fill="#08162c" letter-spacing="1.4">ETH. MILITARY HOSP.</text>
+</svg>

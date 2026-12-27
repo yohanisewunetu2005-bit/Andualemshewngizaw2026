@@ -1,0 +1,37 @@
+{
+  "name": "Ethiopian Military Hospital – Trauma Preparedness Unit Performance System",
+  "short_name": "Eth. Mil. TPU",
+  "description": "Ethiopian Military Hospital Trauma Preparedness Unit: Staff Doctors Performance Monitoring, Competency Assessment & CPD System. Developed by Dr. Andualem Shewangizaw (MD) © 2026",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1930",
+  "theme_color": "#0f2544",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
